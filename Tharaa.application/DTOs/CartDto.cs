@@ -8,6 +8,7 @@ namespace Tharaa.Application.DTOs
 
     public class CartItemDto
     {
+        public Guid UserId { get; set; }              // معرف المستخدم
         public Guid ProductId { get; set; }           // معرف المنتج
         public int Quantity { get; set; }             // الكمية
     }
