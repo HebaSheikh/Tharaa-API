@@ -1,3 +1,5 @@
+using Tharaa.Application.DTOs;
+
 namespace Tharaa.Application.Interfaces
 {
     public interface IProductService
