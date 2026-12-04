@@ -24,14 +24,14 @@ public class CartService : ICartService
 
     public async Task AddItemAsync(CartItemDto dto)
     {
-        var item = new CartItem { Id = Guid.NewGuid(), ProductId = dto.ProductId, Quantity = dto.Quantity, UserId = dto.ProductId };
+        var item = new CartItem { Id = Guid.NewGuid(), ProductId = dto.ProductId, Quantity = dto.Quantity, UserId = dto.UserId };
         _context.CartItems.Add(item);
         await _context.SaveChangesAsync();
     }
 
     public async Task UpdateItemAsync(CartItemDto dto)
     {
-        var item = await _context.CartItems.FirstOrDefaultAsync(c => c.ProductId == dto.ProductId && c.UserId == dto.ProductId);
+        var item = await _context.CartItems.FirstOrDefaultAsync(c => c.ProductId == dto.ProductId && c.UserId == dto.UserId);
         if (item == null) return;
 
         item.Quantity = dto.Quantity;
